@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Health Twin — AI-Powered Digital Health Simulation. Analyze your lifestyle, predict health risks, and get personalized AI coaching.">
+  <title>AI Health Twin — Digital Health Simulation</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="/" class="nav-brand"><div class="brand-icon">🧬</div> AI Health Twin</a>
+    <ul class="nav-links">
+       <li class="nav-auth" style="display:none"><a href="/index.html">Home</a></li>
+      <li class="nav-auth" style="display:none"><a href="/profile.html">Profile</a></li>
+      <li class="nav-auth" style="display:none"><a href="/simulation.html">Simulation</a></li>
+      <li class="nav-auth" style="display:none"><a href="/coach.html">AI Coach</a></li>
+      <li class="nav-auth" style="display:none"><a href="/dashboard.html">Dashboard</a></li>
+      <li class="nav-auth" style="display:none"><a href="/history.html">History</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-auth" style="display:none">
+        <div class="nav-user">👤 <span id="nav-user-name"></span></div>
+        <button class="btn btn-sm btn-outline" onclick="App.logout()">Logout</button>
+      </div>
+      <div class="nav-guest">
+        <a href="/login.html" class="btn btn-sm btn-outline">Sign In</a>
+        <a href="/register.html" class="btn btn-sm btn-primary">Get Started</a>
+      </div>
+    </div>
+    <button class="hamburger" aria-label="Menu">☰</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🔬 AI-Powered Health Intelligence</div>
+      <h1>Your <span>Digital Health Twin</span></h1>
+      <p>Analyze your lifestyle, predict disease risks with ML, simulate health outcomes, and get personalized AI coaching — all in one platform.</p>
+      <div class="hero-buttons">
+        <a href="/register.html" class="btn btn-primary btn-lg">Start Free Analysis →</a>
+        <a href="#features" class="btn btn-outline btn-lg">Explore Features</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="features-grid">
+    <div class="card feature-card">
+      <div class="feature-icon fi-1">💯</div>
+      <h3>Health Score Engine</h3>
+      <p>Get a comprehensive health score from 0-100 based on BMI, sleep, exercise, hydration, diet, and stress levels.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="feature-icon fi-2">⚕️</div>
+      <h3>Risk Prediction</h3>
+      <p>ML-powered predictions for diabetes, obesity, hypertension, and heart disease using RandomForest models.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="feature-icon fi-3">🔬</div>
+      <h3>What-If Simulation</h3>
+      <p>Simulate how lifestyle changes impact your health score and disease risks before making real changes.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="feature-icon fi-4">🤖</div>
+      <h3>AI Health Coach</h3>
+      <p>Personalized diet plans, exercise routines, and wellness strategies from Grok AI based on your profile.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="feature-icon fi-5">📊</div>
+      <h3>Health Dashboard</h3>
+      <p>Interactive charts and visualizations to track your health journey with real-time score trends.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="feature-icon fi-6">📄</div>
+      <h3>PDF Reports</h3>
+      <p>Download comprehensive health reports with your scores, risks, and recommendations as PDFs.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 AI Health Twin — AI-Powered Digital Health Simulation. Built with Flask, Scikit-Learn &amp; Grok AI.</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

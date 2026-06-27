@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health History — AI Health Twin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="nav-brand"><div class="brand-icon">🧬</div> AI Health Twin</a>
+    <ul class="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/dashboard.html">Dashboard</a></li>
+      <li><a href="/profile.html">Profile</a></li>
+      <li><a href="/simulation.html">Simulation</a></li>
+      <li><a href="/coach.html">AI Coach</a></li>
+      <li><a href="/history.html" class="active">History</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-user">👤 <span id="nav-user-name"></span></div>
+      <button class="btn btn-sm btn-outline" onclick="App.logout()">Logout</button>
+    </div>
+    <button class="hamburger" aria-label="Menu">☰</button>
+  </nav>
+
+  <div class="history-page">
+    <h1 style="margin-bottom:2rem">📜 Health <span style="color:var(--primary)">History</span></h1>
+
+    <div class="card" style="margin-bottom:1.5rem">
+      <canvas id="history-chart" height="120"></canvas>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-scores">📊 Scores</button>
+      <button class="tab-btn" data-tab="tab-sims">🔬 Simulations</button>
+      <button class="tab-btn" data-tab="tab-recs">🤖 AI Recommendations</button>
+    </div>
+
+    <div id="tab-scores" class="tab-content active"><div id="history-scores"></div></div>
+    <div id="tab-sims" class="tab-content"><div id="history-sims"></div></div>
+    <div id="tab-recs" class="tab-content"><div id="history-recs"></div></div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/history.js"></script>
+</body>
+</html>

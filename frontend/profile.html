@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Profile — AI Health Twin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="nav-brand"><div class="brand-icon">🧬</div> AI Health Twin</a>
+    <ul class="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/dashboard.html">Dashboard</a></li>
+      <li><a href="/profile.html" class="active">Profile</a></li>
+      <li><a href="/simulation.html">Simulation</a></li>
+      <li><a href="/coach.html">AI Coach</a></li>
+      <li><a href="/history.html">History</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-user">👤 <span id="nav-user-name"></span></div>
+      <button class="btn btn-sm btn-outline" onclick="App.logout()">Logout</button>
+    </div>
+    <button class="hamburger" aria-label="Menu">☰</button>
+  </nav>
+
+  <div class="profile-page">
+    <h1>Health Profile</h1>
+    <p class="subtitle">Enter your health data to power your digital health twin.</p>
+
+    <form id="profile-form">
+      <div class="card profile-section">
+        <h3>👤 Personal Information</h3>
+        <div class="form-row">
+          <div class="form-group"><label for="p-name">Full Name</label><input type="text" id="p-name" class="form-control" required></div>
+          <div class="form-group"><label for="p-age">Age</label><input type="number" id="p-age" class="form-control" min="10" max="120" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="p-gender">Gender</label>
+            <select id="p-gender" class="form-control"><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select>
+          </div>
+          <div class="form-group"><label for="p-height">Height (cm)</label><input type="number" id="p-height" class="form-control" min="50" max="250" step="0.1" required></div>
+        </div>
+        <div class="form-group"><label for="p-weight">Weight (kg)</label><input type="number" id="p-weight" class="form-control" min="20" max="300" step="0.1" required></div>
+      </div>
+
+      <div class="card profile-section">
+        <h3>🛌 Lifestyle Habits</h3>
+        <div class="form-row">
+          <div class="form-group"><label for="p-sleep">Sleep Hours / Night</label><input type="number" id="p-sleep" class="form-control" min="1" max="16" step="0.5" required></div>
+          <div class="form-group"><label for="p-water">Water Intake (glasses/day)</label><input type="number" id="p-water" class="form-control" min="0" max="20" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="p-exercise">Exercise Frequency</label>
+            <select id="p-exercise" class="form-control">
+              <option value="daily">Daily</option>
+              <option value="4-6 times/week">4-6 times/week</option>
+              <option value="2-3 times/week">2-3 times/week</option>
+              <option value="once a week">Once a week</option>
+              <option value="rarely">Rarely</option>
+              <option value="none">None</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="p-stress">Stress Level (1-10)</label><input type="number" id="p-stress" class="form-control" min="1" max="10" required></div>
+        </div>
+      </div>
+
+      <div class="card profile-section">
+        <h3>🍎 Diet & Habits</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="p-smoking">Smoking Status</label>
+            <select id="p-smoking" class="form-control">
+              <option value="no">No / Never</option>
+              <option value="occasional">Occasional</option>
+              <option value="regular">Regular</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="p-alcohol">Alcohol Consumption</label>
+            <select id="p-alcohol" class="form-control">
+              <option value="none">None</option>
+              <option value="occasional">Occasional</option>
+              <option value="moderate">Moderate</option>
+              <option value="regular">Regular</option>
+              <option value="heavy">Heavy</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="p-diet">Diet Type</label>
+          <select id="p-diet" class="form-control">
+            <option value="balanced">Balanced</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="vegan">Vegan</option>
+            <option value="mediterranean">Mediterranean</option>
+            <option value="keto">Keto</option>
+            <option value="high protein">High Protein</option>
+            <option value="mixed">Mixed</option>
+            <option value="irregular">Irregular</option>
+            <option value="junk food">Junk Food</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg btn-block">💾 Save Health Profile</button>
+    </form>
+
+    <div id="profile-result" style="display:none"></div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — AI Health Twin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="nav-brand"><div class="brand-icon">🧬</div> AI Health Twin</a>
+    <ul class="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="/profile.html">Profile</a></li>
+      <li><a href="/simulation.html">Simulation</a></li>
+      <li><a href="/coach.html">AI Coach</a></li>
+      <li><a href="/history.html">History</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-user">👤 <span id="nav-user-name"></span></div>
+      <button class="btn btn-sm btn-outline" onclick="App.logout()">Logout</button>
+    </div>
+    <button class="hamburger" aria-label="Menu">☰</button>
+  </nav>
+
+  <div class="dashboard-page" id="dashboard-content">
+    <div class="dashboard-header">
+      <h1>Health <span>Dashboard</span></h1>
+      <div style="display:flex;gap:0.75rem">
+        <a href="/profile.html" class="btn btn-sm btn-secondary">✏️ Edit Profile</a>
+        <a href="/api/download-report" class="btn btn-sm btn-outline" id="download-btn" onclick="this.href='/api/download-report';fetch('/api/download-report',{headers:App.headers(false)}).then(r=>r.blob()).then(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='health_report.pdf';a.click()});return false;">📄 Download PDF</a>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="card stat-card">
+        <div class="stat-icon fi-1">💯</div>
+        <div class="stat-info"><div class="stat-value" id="stat-score">--</div><div class="stat-label">Health Score (<span id="stat-score-cat">--</span>)</div></div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-icon fi-2">⚖️</div>
+        <div class="stat-info"><div class="stat-value" id="stat-bmi">--</div><div class="stat-label">BMI (<span id="stat-bmi-cat">--</span>)</div></div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-icon fi-4">😴</div>
+        <div class="stat-info"><div class="stat-value" id="stat-sleep">--</div><div class="stat-label">Sleep / Night</div></div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-icon fi-5">🏃</div>
+        <div class="stat-info"><div class="stat-value" id="stat-exercise" style="font-size:1rem">--</div><div class="stat-label">Exercise Freq</div></div>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="dashboard-grid">
+      <!-- Health Score Circle -->
+      <div class="card">
+        <div class="card-header"><h3><span class="icon fi-1">📊</span> Health Score Trend</h3></div>
+        <div style="display:grid;grid-template-columns:180px 1fr;gap:2rem;align-items:center">
+          <div class="score-circle-wrap">
+            <div class="score-circle">
+              <svg width="180" height="180" viewBox="0 0 180 180">
+                <circle class="track" cx="90" cy="90" r="70"/>
+                <circle class="progress" id="score-progress" cx="90" cy="90" r="70" stroke-dasharray="440" stroke-dashoffset="440"/>
+              </svg>
+              <div class="score-value">
+                <div class="number" id="score-number">--</div>
+                <div class="label" id="score-label">--</div>
+              </div>
+            </div>
+            <div class="score-category" id="score-badge">--</div>
+          </div>
+          <div><canvas id="score-chart" height="160"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Risk Predictions -->
+      <div class="card">
+        <div class="card-header"><h3><span class="icon fi-6">⚕️</span> Risk Predictions</h3></div>
+        <div id="risk-list"></div>
+        <div style="margin-top:1rem;text-align:center">
+          <a href="/simulation.html" class="btn btn-sm btn-secondary">🔬 Run What-If Simulation</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Recommendations -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-header"><h3><span class="icon fi-4">🤖</span> AI Recommendations</h3><a href="/coach.html" class="btn btn-sm btn-secondary">Get New Coaching →</a></div>
+      <div id="latest-rec"></div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

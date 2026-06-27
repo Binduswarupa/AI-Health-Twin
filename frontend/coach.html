@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Health Coach — AI Health Twin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="nav-brand"><div class="brand-icon">🧬</div> AI Health Twin</a>
+    <ul class="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/dashboard.html">Dashboard</a></li>
+      <li><a href="/profile.html">Profile</a></li>
+      <li><a href="/simulation.html">Simulation</a></li>
+      <li><a href="/coach.html" class="active">AI Coach</a></li>
+      <li><a href="/history.html">History</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-user">👤 <span id="nav-user-name"></span></div>
+      <button class="btn btn-sm btn-outline" onclick="App.logout()">Logout</button>
+    </div>
+    <button class="hamburger" aria-label="Menu">☰</button>
+  </nav>
+
+  <div class="coach-page">
+    <h1 style="margin-bottom:0.5rem">🤖 AI Health <span style="color:var(--primary)">Coach</span></h1>
+    <p style="color:var(--text-secondary);margin-bottom:2rem">Get personalized health recommendations powered by Grok AI based on your health profile.</p>
+
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-header"><h3>💬 Ask Your Coach</h3></div>
+      <div class="form-group">
+        <label for="coach-question">Custom Question (optional)</label>
+        <input type="text" id="coach-question" class="form-control" placeholder="e.g., How can I improve my sleep quality?">
+      </div>
+      <button id="coach-btn" class="btn btn-primary btn-lg btn-block">🧠 Get AI Coaching</button>
+    </div>
+
+    <div style="margin-bottom:1.5rem">
+      <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.75rem">⚡ Quick Tips:</p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+        <button class="btn btn-sm btn-secondary quick-tip-btn" data-topic="nutrition">🍎 Nutrition</button>
+        <button class="btn btn-sm btn-secondary quick-tip-btn" data-topic="exercise">🏋️ Exercise</button>
+        <button class="btn btn-sm btn-secondary quick-tip-btn" data-topic="sleep hygiene">😴 Sleep</button>
+        <button class="btn btn-sm btn-secondary quick-tip-btn" data-topic="stress management">🧘 Stress</button>
+        <button class="btn btn-sm btn-secondary quick-tip-btn" data-topic="hydration">💧 Hydration</button>
+        <button class="btn btn-sm btn-secondary quick-tip-btn" data-topic="mental health">🧠 Mental Health</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h3>📋 Recommendations</h3></div>
+      <div id="coach-result" class="coach-output">
+        <div class="empty-state">
+          <div class="icon">🤖</div>
+          <h3>Ready to Coach</h3>
+          <p>Click "Get AI Coaching" to receive personalized health recommendations based on your profile.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/coach.js"></script>
+</body>
+</html>
